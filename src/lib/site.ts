@@ -1,0 +1,67 @@
+/**
+ * Site-wide configuration. Update links, assistant destinations and navigation
+ * here; components read from this file only.
+ */
+
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** Public URL of the deployed site (used for canonical URLs, sitemap, OG). */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://yoninaw4917.github.io/HealthHubUs").replace(
+  /\/$/,
+  "",
+);
+
+/** Prefix a file in /public with the deployment base path. */
+export function asset(path: string): string {
+  return `${basePath}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+export const site = {
+  name: "HealthHubUs",
+  shortName: "H2U",
+  tagline: "Better health begins with better questions.",
+  description:
+    "HealthHubUs makes health information more accessible through artificial intelligence, research, and thoughtful technology.",
+  logo: {
+    /** Original logo, unmodified. */
+    full: "/assets/branding/healthhubus-logo.png",
+    /** Same artwork, proportionally downscaled for the header. */
+    small: "/assets/branding/healthhubus-logo-120.png",
+    width: 489,
+    height: 510,
+  },
+  founder: {
+    name: "Yonina Wu",
+    role: "Founder & Developer",
+    linkedin: "https://www.linkedin.com/in/yoninawu",
+    portrait: "/assets/founder/yonina-wu.png",
+  },
+  chatgptPrivacy: "https://openai.com/policies/privacy-policy/",
+} as const;
+
+export type NavItem = { label: string; href: string };
+
+export const mainNav: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "AI Assistants", href: "/assistants/" },
+  { label: "Blog", href: "/blog/" },
+  { label: "About Us", href: "/about/" },
+];
+
+/** Per-page metadata with a canonical URL that respects the base path. */
+export function pageMeta({ title, description, path }: { title: string; description: string; path: string }) {
+  const url = `${siteUrl}${path}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website" as const,
+      siteName: site.name,
+      title: `${title} · ${site.name}`,
+      description,
+      url,
+      images: [{ url: `${siteUrl}/assets/branding/og-image.png`, width: 1200, height: 630, alt: site.name }],
+    },
+  };
+}
