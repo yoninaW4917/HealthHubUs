@@ -8,15 +8,18 @@ Next.js app deployed to GitHub Pages.
 
 ## What's on the site
 
-| Route                       | What it is                                                                         |
-| --------------------------- | ---------------------------------------------------------------------------------- |
-| `/`                         | Homepage: hero, AI assistant showcase, mission, featured articles, founder preview |
-| `/assistants/`              | NeuroRisk and MediQuery: purpose, example questions, limitations, launch links     |
-| `/blog/`                    | Editorial blog with a featured article, search and topic filters                   |
-| `/blog/[slug]/`             | Article pages with table of contents, reading progress, sharing, related articles  |
-| `/about/`                   | Mission, origin, approach, founder profile, vision                                 |
-| `/404.html`                 | Custom not-found page                                                              |
-| `sitemap.xml`, `robots.txt` | Generated at build time                                                            |
+| Route                       | What it is                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------------- |
+| `/`                         | Tool hub: NeuroRisk and MediQuery with launch buttons, safety notes, short research preview |
+| `/assistants/`              | Former assistants page; forwards to `/` (keeping `#neurorisk` / `#mediquery`)               |
+| `/blog/`                    | Research & insights library with a featured article, search and topic filters               |
+| `/blog/[slug]/`             | Article pages with table of contents, reading progress, sharing, related articles           |
+| `/about/`                   | Mission, origin, approach, founder profile, vision                                          |
+| `/404.html`                 | Custom not-found page                                                                       |
+| `sitemap.xml`, `robots.txt` | Generated at build time                                                                     |
+
+The site is a tool first: the homepage is where people choose and launch an assistant. Supporting content (blog,
+About) sits behind the main navigation (Health Assistants · Blog · About).
 
 Both assistants are the **original custom GPTs on ChatGPT**. The site only links to them; there is no embedded chat,
 no API key and no backend.
@@ -40,7 +43,7 @@ scripts/verify-export.mjs      Post-build checks (links, assistants, articles, l
 src/
   app/                         Routes, layout, sitemap, robots, icons, global styles
   components/
-    assistants/                Launch buttons, homepage assistant panels
+    assistants/                Tool cards, launch buttons, emergency and safety notes
     blog/                      Covers, article tools (TOC, progress, share), explorer
     graphics/                  HeroNetwork, NeuroRisk/MediQuery glyphs, generated cover art
     layout/                    Header and footer
@@ -118,8 +121,8 @@ Article body in Markdown. Use `##` for sections; they become the table of conten
 
 ## Updating the AI assistants
 
-Edit `src/data/assistants.ts`. Each entry has the ChatGPT `url`, the subtitle, the summary, example questions and
-limitations. `scripts/verify-export.mjs` also lists the expected URLs, so update `ASSISTANTS` there too when a link
+Edit `src/data/assistants.ts`. Each entry has the ChatGPT `url`, its `focus`, a one-sentence `description`, a few
+`topics`, and the example questions and limitations shown under “Example questions & limits” on the tool card. `scripts/verify-export.mjs` also lists the expected URLs, so update `ASSISTANTS` there too when a link
 changes.
 
 ## Branding
@@ -152,9 +155,9 @@ Not migrated, or changed on purpose:
 - Article URLs are shorter than the Wix URLs. There are no redirects from the old addresses.
 - **Founder portrait:** the original About page had no photo. The image used is the 275×262 author avatar from the
   original blog. Replace `public/assets/founder/yonina-wu.png` with a higher-resolution photo when available.
-- **LinkedIn:** the original About page showed `linkedin.com/in/yoninawu` but linked to `linkedin.com/in/yoninaw`.
-  The site uses `yoninawu`, matching the displayed text. LinkedIn blocks automated checks, so confirm it in
-  `src/lib/site.ts`.
+- **LinkedIn:** the founder profile is `https://www.linkedin.com/in/yoninaw`, set once as `FOUNDER_LINKEDIN` in
+  `src/lib/site.ts`. Every LinkedIn link (About, footer, structured data) reads from it, and
+  `scripts/verify-export.mjs` fails the build if any other founder profile URL appears in the export.
 
 ## Medical disclaimer
 

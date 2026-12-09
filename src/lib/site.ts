@@ -16,12 +16,17 @@ export function asset(path: string): string {
   return `${basePath}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/** Founder's LinkedIn profile: the single source for every LinkedIn link and structured-data reference. */
+export const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/yoninaw";
+
 export const site = {
   name: "HealthHubUs",
   shortName: "H2U",
   tagline: "Better health begins with better questions.",
+  /** Functional title for the homepage tool hub. */
+  toolsTitle: "AI assistants for your health questions",
   description:
-    "HealthHubUs makes health information more accessible through artificial intelligence, research, and thoughtful technology.",
+    "Use NeuroRisk and MediQuery, two AI assistants on ChatGPT, to explore health questions and prepare for conversations with healthcare professionals.",
   logo: {
     /** Original logo, unmodified. */
     full: "/assets/branding/healthhubus-logo.png",
@@ -33,7 +38,7 @@ export const site = {
   founder: {
     name: "Yonina Wu",
     role: "Founder & Developer",
-    linkedin: "https://www.linkedin.com/in/yoninawu",
+    linkedin: FOUNDER_LINKEDIN,
     portrait: "/assets/founder/yonina-wu.png",
   },
   chatgptPrivacy: "https://openai.com/policies/privacy-policy/",
@@ -41,11 +46,11 @@ export const site = {
 
 export type NavItem = { label: string; href: string };
 
+/** The homepage is the tool hub, so "Health Assistants" (and the logo) lead there. */
 export const mainNav: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "AI Assistants", href: "/assistants/" },
+  { label: "Health Assistants", href: "/" },
   { label: "Blog", href: "/blog/" },
-  { label: "About Us", href: "/about/" },
+  { label: "About", href: "/about/" },
 ];
 
 /** Per-page metadata with a canonical URL that respects the base path. */

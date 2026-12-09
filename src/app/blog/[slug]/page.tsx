@@ -43,7 +43,10 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    author: { "@type": post.author.includes("Team") ? "Organization" : "Person", name: post.author },
+    author:
+      post.author === site.founder.name
+        ? { "@type": "Person", name: post.author, url: site.founder.linkedin, sameAs: [site.founder.linkedin] }
+        : { "@type": post.author.includes("Team") ? "Organization" : "Person", name: post.author },
     publisher: { "@type": "Organization", name: site.name },
     mainEntityOfPage: url,
   };
