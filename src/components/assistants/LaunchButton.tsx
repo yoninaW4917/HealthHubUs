@@ -25,11 +25,3 @@ export function LaunchButton({
     </a>
   );
 }
-
-export function ExternalNote({ tone = "dark" }: { tone?: "dark" | "light" }) {
-  return (
-    <span className={`text-xs ${tone === "light" ? "text-white/60" : "text-slate"}`}>
-      Opens on ChatGPT · external site
-    </span>
-  );
-}

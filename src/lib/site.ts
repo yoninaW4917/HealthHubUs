@@ -23,8 +23,10 @@ export const site = {
   name: "HealthHubUs",
   shortName: "H2U",
   tagline: "Better health begins with better questions.",
+  /** Functional title for the homepage tool hub. */
+  toolsTitle: "AI assistants for your health questions",
   description:
-    "HealthHubUs makes health information more accessible through artificial intelligence, research, and thoughtful technology.",
+    "Use NeuroRisk and MediQuery, two AI assistants on ChatGPT, to explore health questions and prepare for conversations with healthcare professionals.",
   logo: {
     /** Original logo, unmodified. */
     full: "/assets/branding/healthhubus-logo.png",

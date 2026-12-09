@@ -5,7 +5,8 @@
  *   node scripts/verify-export.mjs [basePath]
  *
  * - every internal link, script, stylesheet and image resolves to a file
- * - both assistant links point at the original custom GPTs
+ * - both assistant links point at the original custom GPTs and launch from the homepage
+ * - the former /assistants/ URL forwards to the homepage
  * - every blog article in src/content/blog was exported
  * - removed features (Live Chat, former team profile) are absent
  * - the original logo is byte-identical to the archived original
@@ -77,11 +78,21 @@ for (const file of htmlFiles) {
   }
 }
 
-// assistants are linked from the assistants page
-const assistantsHtml = fs.readFileSync(path.join(root, "assistants/index.html"), "utf8");
+// both assistants can be launched straight from the homepage
+const homeHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const [name, url] of Object.entries(ASSISTANTS)) {
-  if (!assistantsHtml.includes(`href="${url}"`)) fail(`assistants page: missing launch link for ${name}`);
+  if (!homeHtml.includes(`href="${url}"`)) fail(`homepage: missing launch link for ${name}`);
+  if (!homeHtml.includes(`id="${name.toLowerCase()}"`)) fail(`homepage: missing #${name.toLowerCase()} anchor`);
 }
+if (!/911/.test(homeHtml)) fail("homepage: emergency guidance missing");
+
+// the former /assistants/ URL still resolves and forwards to the homepage
+const legacyHtml = fs.readFileSync(path.join(root, "assistants/index.html"), "utf8");
+if (
+  !legacyHtml.includes(`location.replace(\"${basePath}/\"`) &&
+  !legacyHtml.includes(`location.replace("${basePath}/"`)
+)
+  fail("assistants page: missing redirect to the homepage");
 
 // every article exported
 const posts = fs.readdirSync("src/content/blog").filter((f) => /\.mdx?$/.test(f));
