@@ -152,9 +152,9 @@ Not migrated, or changed on purpose:
 - Article URLs are shorter than the Wix URLs. There are no redirects from the old addresses.
 - **Founder portrait:** the original About page had no photo. The image used is the 275×262 author avatar from the
   original blog. Replace `public/assets/founder/yonina-wu.png` with a higher-resolution photo when available.
-- **LinkedIn:** the original About page showed `linkedin.com/in/yoninawu` but linked to `linkedin.com/in/yoninaw`.
-  The site uses `yoninawu`, matching the displayed text. LinkedIn blocks automated checks, so confirm it in
-  `src/lib/site.ts`.
+- **LinkedIn:** the founder profile is `https://www.linkedin.com/in/yoninaw`, set once as `FOUNDER_LINKEDIN` in
+  `src/lib/site.ts`. Every LinkedIn link (About, footer, structured data) reads from it, and
+  `scripts/verify-export.mjs` fails the build if any other founder profile URL appears in the export.
 
 ## Medical disclaimer
 
