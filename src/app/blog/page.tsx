@@ -33,7 +33,7 @@ export default function BlogPage() {
         <div className="container-x relative pt-14 pb-12 md:pt-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="kicker">The HealthHubUs Blog</p>
+              <p className="kicker">Research &amp; insights</p>
               <h1
                 id="page-title"
                 className="mt-6 max-w-4xl text-[clamp(2.6rem,1.6rem+4vw,5rem)] leading-[0.98] font-medium tracking-[-0.04em]"
