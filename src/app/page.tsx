@@ -57,7 +57,7 @@ export default function HomePage() {
           </div>
 
           <div
-            className="mt-6 grid gap-4 sm:gap-5 md:mt-8 lg:grid-cols-2"
+            className="mt-6 grid gap-4 sm:gap-5 md:mt-8 lg:grid-cols-2 lg:items-start"
             aria-label="AI health assistants"
             role="group"
           >
