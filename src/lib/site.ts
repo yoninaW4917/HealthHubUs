@@ -46,11 +46,11 @@ export const site = {
 
 export type NavItem = { label: string; href: string };
 
+/** The homepage is the tool hub, so "Health Assistants" (and the logo) lead there. */
 export const mainNav: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "AI Assistants", href: "/assistants/" },
+  { label: "Health Assistants", href: "/" },
   { label: "Blog", href: "/blog/" },
-  { label: "About Us", href: "/about/" },
+  { label: "About", href: "/about/" },
 ];
 
 /** Per-page metadata with a canonical URL that respects the base path. */

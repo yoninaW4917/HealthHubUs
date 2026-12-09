@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { LaunchButton } from "@/components/assistants/LaunchButton";
 import { Logo } from "@/components/ui/Logo";
+import { assistants } from "@/data/assistants";
 import { mainNav } from "@/lib/site";
 
 function isActive(pathname: string, href: string) {
@@ -72,11 +74,11 @@ export function Header() {
           scrolled || open ? "bg-paper/90 shadow-[0_1px_0_var(--line)] backdrop-blur-md" : "bg-paper/0"
         }`}
       >
-        <div className="container-x flex h-[4.5rem] items-center justify-between gap-6">
+        <div className="container-x flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
           <Logo />
 
           <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex items-center gap-1">
+            <ul className="-mr-3.5 flex items-center gap-1">
               {mainNav.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
@@ -102,13 +104,6 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="hidden md:block">
-            <Link href="/assistants/" className="btn btn-primary !min-h-[2.6rem] !px-4 !text-[0.88rem]">
-              Explore AI Assistants
-              <ArrowRight className="arrow-right" size={16} aria-hidden="true" />
-            </Link>
-          </div>
-
           <button
             ref={toggleRef}
             type="button"
@@ -128,7 +123,7 @@ export function Header() {
         id="mobile-nav"
         ref={panelRef}
         hidden={!open}
-        className="bg-paper fixed inset-x-0 top-[4.5rem] bottom-0 z-40 overflow-y-auto md:hidden"
+        className="bg-paper fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto md:hidden"
       >
         <div className="dot-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <nav aria-label="Mobile" className="container-x relative flex min-h-full flex-col pt-6 pb-10">
@@ -150,10 +145,14 @@ export function Header() {
               );
             })}
           </ul>
-          <Link href="/assistants/" className="btn btn-primary mt-auto w-full" onClick={() => setOpen(false)}>
-            Explore AI Assistants
-            <ArrowRight className="arrow-right" size={18} aria-hidden="true" />
-          </Link>
+          <div className="mt-auto pt-10">
+            <p className="kicker kicker-plain">Quick launch · opens in ChatGPT</p>
+            <div className="mt-4 grid gap-3">
+              {assistants.map((a) => (
+                <LaunchButton key={a.id} assistant={a} className="w-full" />
+              ))}
+            </div>
+          </div>
         </nav>
       </div>
     </>

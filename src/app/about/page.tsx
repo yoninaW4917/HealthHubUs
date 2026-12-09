@@ -196,8 +196,8 @@ export default function AboutPage() {
               care sooner, not replace it.
             </h2>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <Link href="/assistants/" className="btn btn-primary">
-                Explore AI Assistants
+              <Link href="/" className="btn btn-primary">
+                Use the health assistants
                 <ArrowRight className="arrow-right" size={18} aria-hidden="true" />
               </Link>
               <Link href="/blog/" className="btn btn-ghost">
