@@ -18,15 +18,10 @@ export default function NotFound() {
         >
           This page has <span className="text-gradient">no answer</span> yet.
         </h1>
-        <p className="text-slate mt-6 max-w-xl text-lg">
-          The page you’re looking for doesn’t exist or has moved. Here are a few good places to start instead.
-        </p>
+        <p className="text-slate mt-6 max-w-xl text-lg">The page you’re looking for doesn’t exist or has moved.</p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link href="/" className="btn btn-primary">
-            Go to the homepage <ArrowRight className="arrow-right" size={18} aria-hidden="true" />
-          </Link>
-          <Link href="/assistants/" className="btn btn-ghost">
-            AI Assistants
+            Go to the health assistants <ArrowRight className="arrow-right" size={18} aria-hidden="true" />
           </Link>
           <Link href="/blog/" className="btn btn-ghost">
             Blog
