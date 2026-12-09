@@ -16,6 +16,9 @@ export function asset(path: string): string {
   return `${basePath}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/** Founder's LinkedIn profile: the single source for every LinkedIn link and structured-data reference. */
+export const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/yoninaw";
+
 export const site = {
   name: "HealthHubUs",
   shortName: "H2U",
@@ -33,7 +36,7 @@ export const site = {
   founder: {
     name: "Yonina Wu",
     role: "Founder & Developer",
-    linkedin: "https://www.linkedin.com/in/yoninawu",
+    linkedin: FOUNDER_LINKEDIN,
     portrait: "/assets/founder/yonina-wu.png",
   },
   chatgptPrivacy: "https://openai.com/policies/privacy-policy/",

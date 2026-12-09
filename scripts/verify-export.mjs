@@ -9,6 +9,7 @@
  * - every blog article in src/content/blog was exported
  * - removed features (Live Chat, former team profile) are absent
  * - the original logo is byte-identical to the archived original
+ * - every founder LinkedIn link uses the current profile URL
  */
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -23,6 +24,7 @@ const ASSISTANTS = {
   NeuroRisk: "https://chatgpt.com/g/g-67aec1427d8c8191a96986f5527d9398-tumor-detector-h2u",
   MediQuery: "https://chatgpt.com/g/g-680d805043388191b4e35771152e0655-mediquery-h2u",
 };
+const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/yoninaw";
 const LOGO_SHA1 = "d28fdf0a5eb5d71fa2f3061df0c019e5d1085ea6";
 const FORBIDDEN = [/live\s*chat/i, /live\s*support/i, /tony\s*yin/i, /wixstatic|wixsite\.com\/healthhubus\/(?!post)/i];
 
@@ -66,6 +68,9 @@ for (const file of htmlFiles) {
     if (/^(https?:|mailto:|tel:|data:|#)/.test(url)) continue;
     if (!url.startsWith("/")) continue;
     if (!resolveInternal(url)) fail(`${rel}: broken internal ${attr} → ${url}`);
+  }
+  for (const [url] of html.matchAll(/https?:\/\/(?:[a-z]+\.)?linkedin\.com\/in\/[^"'\s<>\\]*/g)) {
+    if (url.replace(/\/$/, "") !== FOUNDER_LINKEDIN) fail(`${rel}: outdated LinkedIn profile URL ${url}`);
   }
   for (const [, url] of html.matchAll(/href="(https:\/\/chatgpt\.com\/[^"]+)"/g)) {
     if (!Object.values(ASSISTANTS).includes(url)) fail(`${rel}: unexpected ChatGPT link ${url}`);
